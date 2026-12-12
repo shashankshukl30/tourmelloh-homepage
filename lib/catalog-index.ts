@@ -25,6 +25,8 @@ export type IndexJourney = {
   route: string;
   nights: number;
   days: number;
+  /** Each tier's own length when the tiers differ (P21). */
+  tierLengths?: Partial<Record<Tier, { nights: number; days: number }>>;
   thumb: string;
   tiers: Record<Tier, IndexLine[]>;
 };
@@ -45,6 +47,7 @@ export function buildCatalogIndex(): CatalogIndex {
   ];
   const index: CatalogIndex["journeys"] = journeys.map((j) => ({
     id: j.id, slug: j.slug, title: j.title, route: j.route, nights: j.nights, days: j.days, thumb: media[j.hero].src,
+    ...(j.tierPlans ? { tierLengths: Object.fromEntries(Object.entries(j.tierPlans).map(([t, p]) => [t, { nights: p.nights, days: p.days }])) } : {}),
     tiers: Object.fromEntries(
       TIERS.map((t) => [t, j.tiers[t].lines.map((l) => ({ item: l.item, day: l.day, session: l.session, scope: l.scope, state: l.state, mandatory: l.mandatory, group: l.replacementGroup }))]),
     ) as Record<Tier, IndexLine[]>,

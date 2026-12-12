@@ -27,7 +27,8 @@ const READING = ["new-year-in-varanasi", "siberian-birds-varanasi-winter", "plan
 function groupPackages(list: Journey[]): PackageGroup[] {
   const buddhist = list.filter((j) => j.types.includes("buddhist"));
   const rites = list.filter((j) => !j.types.includes("buddhist") && j.types.includes("ancestral-rites"));
-  const kashi = list.filter((j) => !buddhist.includes(j) && !rites.includes(j));
+  // The Varanasi, Maihar and Bandhavgarh circuit (P21, added 12 Dec 2026) leads while it is new.
+  const kashi = list.filter((j) => !buddhist.includes(j) && !rites.includes(j)).sort((a, b) => Number(b.id === "P21") - Number(a.id === "P21"));
   return [
     { key: "kashi", label: "Kashi & pilgrim routes", href: "/journeys?type=hindu-pilgrimage", items: kashi.map(toPackage) },
     { key: "buddhist", label: "Buddhist circuit", href: "/journeys?type=buddhist", items: buddhist.map(toPackage) },

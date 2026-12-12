@@ -80,6 +80,25 @@ function checkJourney(j: Journey) {
     if (!d.blocks.length) fail(at, `day ${d.day} has no blocks`);
   });
   unique(at, "photo", [j.hero, ...j.gallery, ...j.itinerary.map((d) => d.photo)]);
+  // Tiers of different lengths: each plan obeys the same rules, Standard is the journey itself, and no tier is shorter.
+  if (j.tierPlans) {
+    const s = j.tierPlans.standard;
+    if (s.nights !== j.nights || s.days !== j.days || s.itinerary !== j.itinerary) fail(at, "tierPlans.standard must be the journey's own plan");
+    TIERS.forEach((t, i) => {
+      const p = j.tierPlans![t], where = `${at} ${t} plan`;
+      if (!p.name.trim()) fail(where, "has no name");
+      if (p.days !== p.nights + 1) fail(where, "days must equal nights + 1");
+      if (p.itinerary.length !== p.days) fail(where, `${p.itinerary.length} itinerary days for ${p.days} days`);
+      const sum = p.overnights.reduce((n, o) => n + o.nights, 0);
+      if (sum !== p.nights) fail(where, `overnights add to ${sum}, not ${p.nights}`);
+      p.itinerary.forEach((d, k) => {
+        if (d.day !== k + 1) fail(where, `day ${k + 1} numbered ${d.day}`);
+        if (!d.blocks.length) fail(where, `day ${d.day} has no blocks`);
+      });
+      unique(where, "photo", [j.hero, ...j.gallery, ...p.itinerary.map((d) => d.photo)]);
+      if (i > 0 && p.nights < j.tierPlans![TIERS[i - 1]].nights) fail(where, `is shorter than ${TIERS[i - 1]}`);
+    });
+  }
   for (const tier of TIERS) {
     const m = j.tiers[tier];
     const fields = [m.hotels, m.vehicle, m.meals, m.boat, m.darshan, m.assistance, m.guide, m.admissions, m.photography, m.security];

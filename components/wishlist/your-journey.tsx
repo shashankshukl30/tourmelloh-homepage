@@ -42,7 +42,7 @@ export function YourJourney() {
               <div className="yj-journey">
                 <span className="yj-thumb"><Image src={journey.thumb} alt="" fill sizes="140px" /></span>
                 <div>
-                  <p className="yj-meta">{journey.id} · {journey.nights}N / {journey.days}D · {journey.route}</p>
+                  <p className="yj-meta">{journey.id} · {(journey.tierLengths?.[wishlist.journey?.tier ?? "standard"] ?? journey).nights}N / {(journey.tierLengths?.[wishlist.journey?.tier ?? "standard"] ?? journey).days}D · {journey.route}</p>
                   <h3><Link href={`/journeys/${journey.slug}`}>{journey.title}</Link></h3>
                   <div className="tier-tabs" role="group" aria-label="Comfort tier">
                     {TIERS.map((t) => (

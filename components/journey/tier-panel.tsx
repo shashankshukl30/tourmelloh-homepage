@@ -2,7 +2,8 @@
 
 import { absolute } from "@/lib/url";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { PANEL_EVENT, PLAN_EVENT } from "@/components/journey/plan-tabs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -34,14 +35,28 @@ export function TierPanel({ journey, tiers }: { journey: { id: string; slug: str
     if (window.matchMedia("(min-width: 1001px)").matches) linesRef.current?.setAttribute("open", "");
   }, []);
 
+  // The day-plan tabs (journeys whose tiers differ in length) move this panel to the same tier.
+  useEffect(() => {
+    const follow = (e: Event) => setTier((e as CustomEvent<Tier>).detail);
+    window.addEventListener(PLAN_EVENT, follow);
+    return () => window.removeEventListener(PLAN_EVENT, follow);
+  }, []);
+
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get("tier") as Tier | null;
     if (fromUrl && fromUrl in TIER_NAME) setTier(fromUrl);
     else if (isMine && wishlist.journey) setTier(wishlist.journey.tier);
   }, [isMine, wishlist.journey]);
 
+  // Stable, so the ladder's swipe observer is not rebuilt on every render.
+  const fromLadder = useCallback((t: Tier) => {
+    setTier(t);
+    window.dispatchEvent(new CustomEvent(PANEL_EVENT, { detail: t }));
+  }, []);
+
   function choose(next: Tier) {
     setTier(next);
+    window.dispatchEvent(new CustomEvent(PANEL_EVENT, { detail: next }));
     if (!isMine) return;
     const { next: w, absorbed, dropped } = changeTier(index, wishlist, next);
     update(w);
@@ -91,7 +106,7 @@ export function TierPanel({ journey, tiers }: { journey: { id: string; slug: str
         </div>}
       </div>
 
-      {highlights && <TierLadder journey={journey} highlights={highlights} tier={tier} onTier={setTier} included={includedByTier} />}
+      {highlights && <TierLadder journey={journey} highlights={highlights} tier={tier} onTier={fromLadder} included={includedByTier} />}
 
       {notice && (
         <div className="tier-notice" role="status">

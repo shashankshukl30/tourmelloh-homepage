@@ -111,6 +111,16 @@ export const mediaPlan = {
   "kanha-barasingha": "Barasingha swamp deer in Kanha meadow",
   "kanha-sal-forest": "Sal forest light in Kanha",
   "central-india-safari": "Open safari jeep in a Central Indian forest",
+  // Varanasi, Maihar and Bandhavgarh circuit (P21, client PDF 2026-12-12). Wikimedia Commons, location in the file record.
+  "maihar-sharda-temple": "Maa Sharda Devi temple on Trikuta hill, Maihar",
+  "maihar-ropeway": "The ropeway up to the Sharda Devi temple, Maihar",
+  "bandhavgarh-tiger-walk": "A Bengal tiger walking through the forest, Bandhavgarh",
+  "bandhavgarh-tiger-track": "A tiger crossing a safari track, Bandhavgarh",
+  "bandhavgarh-jeep-grassland": "A safari jeep on a grassland track below the hills, Bandhavgarh",
+  "bandhavgarh-hills": "The hills of Bandhavgarh above the meadows",
+  "bandhavgarh-morning-light": "Morning light in the Bandhavgarh forest",
+  "bandhavgarh-spotted-deer": "Spotted deer resting in Bandhavgarh",
+  "bandhavgarh-kans-grass": "Kans grass in flower on a Bandhavgarh meadow",
 
   // Uttarakhand & Punjab
   "haridwar-aarti": "Ganga aarti at Har Ki Pauri, Haridwar",

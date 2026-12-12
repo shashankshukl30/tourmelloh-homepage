@@ -29,9 +29,9 @@ export type PriceMode =
 export type DestinationId =
   | "varanasi" | "sarnath" | "prayagraj" | "ayodhya" | "chitrakoot" | "gaya" | "bodh-gaya"
   | "rajgir" | "nalanda" | "kushinagar" | "shravasti" | "sankisa" | "naimisharanya"
-  | "vindhyachal" | "chunar" | "lumbini";
+  | "vindhyachal" | "chunar" | "lumbini" | "maihar" | "bandhavgarh";
 
-export type JourneyType = "hindu-pilgrimage" | "buddhist" | "heritage" | "culture" | "ancestral-rites";
+export type JourneyType = "hindu-pilgrimage" | "buddhist" | "heritage" | "culture" | "ancestral-rites" | "wildlife";
 export type CollectionId = "womens-journeys" | "shravan" | "family-journeys" | "buddhist-journeys" | "wellness-in-varanasi";
 
 /** One deliverable inside a tier: a service or experience, where and how much. */
@@ -87,6 +87,16 @@ export type JourneyDay = {
   overnight: string;
 };
 
+/** A comfort level with its own length and day plan (P21: Standard 3N/4D, Premium 4N/5D, Luxury 5N/6D). */
+export type TierPlan = {
+  /** The client's name for this version, e.g. "Family Comfort Circuit". */
+  name: string;
+  nights: number;
+  days: number;
+  overnights: { place: string; nights: number }[];
+  itinerary: JourneyDay[];
+};
+
 export type Journey = {
   id: JourneyId;
   slug: string;
@@ -109,6 +119,11 @@ export type Journey = {
   lead: string;
   gateways: { arrival: string; departure: string; timingWarning: string };
   itinerary: JourneyDay[];
+  /**
+   * Only when the tiers differ in length. The journey's own nights, days, overnights and itinerary are then
+   * the Standard plan, and the page shows one tab per tier.
+   */
+  tierPlans?: Record<Tier, TierPlan>;
   practical: { walking: string; earlyStarts: string; boarding: string; mobility: string; seasonal: string };
   tiers: Record<Tier, TierManifest>;
   /** Experiences and services worth adding, beyond the manifests. */

@@ -19,10 +19,23 @@ export type PackageCardData = {
   route: string;
   nights: number;
   days: number;
+  /** Set when the tiers differ in length (P21): the longest version. */
+  nightsMax?: number;
+  daysMax?: number;
+  /** Each tier's own length, when they differ, for the tier pages. */
+  tierLengths?: Partial<Record<Tier, { nights: number; days: number }>>;
   summary: string;
   kind: string;
   photo: { src: string; alt: string; blur: string };
 };
+
+/** "3 Nights · 4 Days"; a range when the tiers differ in length, or that tier's own length on a tier page. */
+function lengthLabel(pkg: PackageCardData, tier?: Tier) {
+  const own = tier ? pkg.tierLengths?.[tier] : undefined;
+  const n = own?.nights ?? pkg.nights, d = own?.days ?? pkg.days;
+  const nMax = own ? n : pkg.nightsMax ?? n, dMax = own ? d : pkg.daysMax ?? d;
+  return `${n === nMax ? n : `${n}–${nMax}`} ${nMax === 1 ? "Night" : "Nights"} · ${d === dMax ? d : `${d}–${dMax}`} Days`;
+}
 
 /**
  * A package as the client asked for it (call, 2026-10-31): the name on the photograph, nights, days
@@ -54,7 +67,7 @@ export function PackageCard({ pkg, tier, priority = false }: { pkg: PackageCardD
         <h3 className="pk-title"><Link href={href}>{pkg.title}</Link></h3>
       </div>
       <p className="pk-meta">
-        <strong>{pkg.nights} {pkg.nights === 1 ? "Night" : "Nights"} · {pkg.days} Days</strong>
+        <strong>{lengthLabel(pkg, tier)}</strong>
         <span>{pkg.where}</span>
       </p>
       <p className="pk-text">{pkg.summary}</p>

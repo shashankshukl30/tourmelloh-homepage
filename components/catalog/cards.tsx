@@ -6,8 +6,24 @@ import { AddToJourney } from "@/components/wishlist/add-button";
 import { PackageCard, type PackageCardData } from "@/components/journey/package-card";
 import { media } from "@/content/catalog/media";
 
-export const duration = (j: Pick<Journey, "days" | "nights">) => `${j.nights}N / ${j.days}D`;
-export const durationLong = (j: Pick<Journey, "days" | "nights">) => `${j.nights} nights · ${j.days} days`;
+type Length = Pick<Journey, "days" | "nights" | "tierPlans">;
+/** Shortest and longest version: tiers of different lengths (P21) show a range, "3 to 5 nights". */
+export const lengthRange = (j: Length) => {
+  const plans = j.tierPlans ? Object.values(j.tierPlans) : [j];
+  return {
+    nights: Math.min(...plans.map((p) => p.nights)), nightsMax: Math.max(...plans.map((p) => p.nights)),
+    days: Math.min(...plans.map((p) => p.days)), daysMax: Math.max(...plans.map((p) => p.days)),
+  };
+};
+const span = (a: number, b: number, sep: string) => (a === b ? `${a}` : `${a}${sep}${b}`);
+export const duration = (j: Length) => {
+  const r = lengthRange(j);
+  return `${span(r.nights, r.nightsMax, "–")}N / ${span(r.days, r.daysMax, "–")}D`;
+};
+export const durationLong = (j: Length) => {
+  const r = lengthRange(j);
+  return `${span(r.nights, r.nightsMax, " to ")} nights · ${span(r.days, r.daysMax, " to ")} days`;
+};
 
 const typeLabel: Record<string, string> = {
   "hindu-pilgrimage": "Hindu pilgrimage",
@@ -15,6 +31,7 @@ const typeLabel: Record<string, string> = {
   heritage: "Heritage",
   culture: "Culture",
   "ancestral-rites": "Ancestral rites",
+  wildlife: "Heritage & wildlife",
 };
 
 function Card({
@@ -45,7 +62,8 @@ export function toPackage(j: Journey): PackageCardData & { types: string[]; dest
   const [name, rest] = j.title.split(" – ");
   const photo = media[j.hero];
   return {
-    id: j.id, slug: j.slug, title: name, where: rest ?? j.route, route: j.route, nights: j.nights, days: j.days,
+    id: j.id, slug: j.slug, title: name, where: rest ?? j.route, route: j.route, ...lengthRange(j),
+    ...(j.tierPlans ? { tierLengths: Object.fromEntries(Object.entries(j.tierPlans).map(([t, p]) => [t, { nights: p.nights, days: p.days }])) } : {}),
     summary: j.summary, kind: typeLabel[j.types[0]] ?? "Journey", types: j.types, destinations: j.destinations,
     photo: { src: photo.src, alt: photo.alt, blur: photo.blur },
   };

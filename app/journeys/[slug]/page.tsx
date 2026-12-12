@@ -10,10 +10,11 @@ import { ExperienceCard, ServiceCard, durationLong } from "@/components/catalog/
 import { EnquiryBand, FactList, FaqBlock, PageOpening, SectionIntro } from "@/components/catalog/blocks";
 import { TierPanel, type PanelLine } from "@/components/journey/tier-panel";
 import { DayToggle } from "@/components/journey/day-toggle";
+import { PlanTabs } from "@/components/journey/plan-tabs";
 import { WhatsAppIcon } from "@/components/whatsapp-link";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { experiences, itemById, itemHref, journeys, services } from "@/content/catalog";
-import { TIERS, type Tier } from "@/content/catalog/types";
+import { experiences, itemById, itemHref, journeys, services, tierLabel } from "@/content/catalog";
+import { TIERS, type JourneyDay, type Tier } from "@/content/catalog/types";
 import { absolute, pageMeta } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,12 +30,59 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const BLOCK_LABEL: Record<string, string> = { travel: "On the road", visit: "Visit", rest: "Rest", experience: "Experience", arrival: "Arrival", departure: "Departure", free: "Free time" };
 
+/** The day-by-day list; Day 1 starts open (the toggle opens every day on desktop). */
+function DayList({ days }: { days: JourneyDay[] }) {
+  return (
+    <div className="dd-list">
+      {days.map((day) => (
+        <details className="dd" key={day.day} open={day.day === 1}>
+          <summary className="dd-sum">
+            <span className="dd-num">Day {day.day}</span>
+            <span className="dd-title">{day.title}</span>
+            <span className="dd-stay">{/departure/i.test(day.overnight) ? "Departure day" : `Overnight in ${day.overnight}`}</span>
+            <ChevronDown className="dd-chev" size={22} aria-hidden="true" />
+          </summary>
+          <div className="dd-body">
+            <div className="dd-photo"><Photo k={day.photo} sizes="(max-width: 900px) 92vw, 40vw" /></div>
+            <div>
+              <ol className="day-blocks">
+                {day.blocks.map((b, i) => (
+                  <li key={i} data-kind={b.kind}>
+                    <span className="day-block-time">{b.time}<em>{BLOCK_LABEL[b.kind]}</em></span>
+                    <div><strong>{b.title}</strong><p>{b.text}</p></div>
+                  </li>
+                ))}
+              </ol>
+              <p className="cat-day-stay"><span>Overnight · </span>{day.overnight}</p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function Stops({ stops }: { stops: { place: string; nights: number }[] }) {
+  return (
+    <ol>
+      {stops.map((o, i) => (
+        <li key={`${o.place}-${i}`}>
+          <span className="tour-stop-number">{o.nights}N</span>
+          <span>{o.place}</span>
+          {i < stops.length - 1 && <ArrowRight size={18} aria-hidden="true" />}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default async function JourneyPage({ params }: Props) {
   const { slug } = await params;
   const journey = journeys.find((j) => j.slug === slug);
   if (!journey) notFound();
   const [name, subtitle] = journey.title.split(" – ");
   const path = `/journeys/${slug}`;
+  const plans = journey.tierPlans;
 
   const tiers = Object.fromEntries(
     TIERS.map((t) => [t, {
@@ -67,18 +115,24 @@ export default async function JourneyPage({ params }: Props) {
         </PageOpening>
 
         <div className="tour-width">
-          <section className="tour-route" aria-label="Overnights">
-            <span className="tour-kicker">WHERE YOU STAY</span>
-            <ol>
-              {journey.overnights.map((o, i) => (
-                <li key={`${o.place}-${i}`}>
-                  <span className="tour-stop-number">{o.nights}N</span>
-                  <span>{o.place}</span>
-                  {i < journey.overnights.length - 1 && <ArrowRight size={18} aria-hidden="true" />}
-                </li>
-              ))}
-            </ol>
-          </section>
+          {plans ? (
+            <section className="tour-route tour-route-tiers" aria-label="Overnights for each comfort level">
+              <span className="tour-kicker">WHERE YOU STAY</span>
+              <div className="tour-route-plans">
+                {TIERS.map((t) => (
+                  <div key={t}>
+                    <span className="tour-route-tier">{tierLabel[t]}<em>{plans[t].nights}N / {plans[t].days}D</em></span>
+                    <Stops stops={plans[t].overnights} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <section className="tour-route" aria-label="Overnights">
+              <span className="tour-kicker">WHERE YOU STAY</span>
+              <Stops stops={journey.overnights} />
+            </section>
+          )}
         </div>
 
         <section className="cat-section tour-width cat-split" aria-labelledby="glance-title">
@@ -95,34 +149,19 @@ export default async function JourneyPage({ params }: Props) {
         </section>
 
         <section className="cat-section tour-width" id="itinerary" aria-labelledby="days-title">
-          <SectionIntro id="days-title" label="DAY BY DAY" display={["The days,", "with time to breathe."]} text="A proposed programme with its travel and rest built in. We adjust the order to your arrival, the season and your pace." />
-          <div className="dd-head"><DayToggle scope="#itinerary" /></div>
-          <div className="dd-list">
-            {journey.itinerary.map((day) => (
-              <details className="dd" key={day.day} open={day.day === 1}>
-                <summary className="dd-sum">
-                  <span className="dd-num">Day {day.day}</span>
-                  <span className="dd-title">{day.title}</span>
-                  <span className="dd-stay">{/departure/i.test(day.overnight) ? "Departure day" : `Overnight in ${day.overnight}`}</span>
-                  <ChevronDown className="dd-chev" size={22} aria-hidden="true" />
-                </summary>
-                <div className="dd-body">
-                  <div className="dd-photo"><Photo k={day.photo} sizes="(max-width: 900px) 92vw, 40vw" /></div>
-                  <div>
-                    <ol className="day-blocks">
-                      {day.blocks.map((b, i) => (
-                        <li key={i} data-kind={b.kind}>
-                          <span className="day-block-time">{b.time}<em>{BLOCK_LABEL[b.kind]}</em></span>
-                          <div><strong>{b.title}</strong><p>{b.text}</p></div>
-                        </li>
-                      ))}
-                    </ol>
-                    <p className="cat-day-stay"><span>Overnight · </span>{day.overnight}</p>
-                  </div>
-                </div>
-              </details>
-            ))}
-          </div>
+          <SectionIntro id="days-title" label="DAY BY DAY" display={["The days,", "with time to breathe."]} text={plans ? "Each comfort level has its own length and day plan. Choose one to see its days; we adjust the order to your arrival, the season and your pace." : "A proposed programme with its travel and rest built in. We adjust the order to your arrival, the season and your pace."} />
+          {plans ? (
+            <PlanTabs
+                tabs={TIERS.map((t) => ({ tier: t, label: tierLabel[t], name: plans[t].name, length: `${plans[t].nights} nights · ${plans[t].days} days` }))}
+                panels={TIERS.map((t) => <DayList key={t} days={plans[t].itinerary} />)}
+                tools={<DayToggle scope="#itinerary" />}
+              />
+          ) : (
+            <>
+              <div className="dd-head"><DayToggle scope="#itinerary" /></div>
+              <DayList days={journey.itinerary} />
+            </>
+          )}
         </section>
 
         <section className="cat-section tour-width" aria-labelledby="practical-title">

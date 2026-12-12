@@ -35,7 +35,7 @@ export function buildSearchIndex(): SearchEntry[] {
       fields: [
         `${j.title} ${j.id}`,
         `${j.route} ${places(j.destinations)} ${j.types.join(" ")}`,
-        `${j.itinerary.map((d) => d.title).join(" ")} ${j.suits} ${j.style}`,
+        `${(j.tierPlans ? Object.values(j.tierPlans).flatMap((p) => p.itinerary) : j.itinerary).map((d) => d.title).join(" ")} ${j.suits} ${j.style}`,
         `${j.summary} ${j.lead}`,
       ] as SearchEntry["fields"],
     })),

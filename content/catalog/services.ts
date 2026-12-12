@@ -1273,4 +1273,42 @@ export const services: Service[] = [
         "A short cinematic reel of your Varanasi journey, with filming time, locations, format, music rights and revisions agreed. Drone footage only if approved.",
     },
   },
+  {
+    // Added with P21, the Varanasi, Maihar and Bandhavgarh circuit (client PDF, 12 Dec 2026).
+    id: "S35",
+    slug: "bandhavgarh-jungle-safari",
+    status: "published",
+    title: "Jungle safari at Bandhavgarh",
+    category: "Specialist services",
+    summary:
+      "Core-zone jeep safaris in Bandhavgarh Tiger Reserve with a naturalist, booked on the official MPOnline permit system in your names, with zone and timing confirmed in your quotation.",
+    body: [
+      "Bandhavgarh in Madhya Pradesh is known for its tigers, its sal forest and grassland, and the old fort on the hill at its centre. Visitors enter the core zones of Tala, Magadhi and Khitauli in an open safari vehicle, with a driver and a naturalist, on a morning or an afternoon permit.",
+      "Permits are issued in each guest's name on MPOnline, the state's official booking system, and the number for every zone and session is limited, so we book as soon as your dates are confirmed. The zone, the session and whether the vehicle is shared or used only by your party are named in your quotation.",
+      "Tigers are wild animals and no sighting can be promised. A good naturalist reads tracks, alarm calls and water, and makes the drive worthwhile for birds, deer, langurs and the forest itself.",
+    ],
+    weAsk: [
+      "Full names, ages and nationality of everyone on the safari, as on their government photo ID",
+      "Preferred dates and sessions, morning or afternoon",
+      "Whether you want a private vehicle or are happy to share",
+      "Any mobility needs for climbing into an open vehicle",
+    ],
+    scope: [
+      "Core zones are open from 1 October to 30 June and closed in the monsoon, 1 July to 30 September.",
+      "Afternoon safaris do not run on Wednesdays, and the park closes on Holi and Diwali.",
+      "Carry the original government photo ID used for the MPOnline booking; it is checked at the gate.",
+      "Zones and sessions depend on permit availability on the day of booking.",
+      "Sightings of any animal cannot be promised.",
+    ],
+    locations: "Bandhavgarh Tiger Reserve, Umaria district, Madhya Pradesh",
+    unit: "Per vehicle, per safari session",
+    price: { mode: "quote" },
+    relations: { synonyms: ["jeep safari", "gypsy safari", "tiger safari", "wildlife safari", "jungle safari"] },
+    hero: "bandhavgarh-jeep-grassland",
+    seo: {
+      title: "Bandhavgarh Jungle Safari with a Naturalist | Tourmelloh",
+      description:
+        "Core-zone jeep safaris in Bandhavgarh Tiger Reserve, booked on MPOnline with a naturalist. Open October to June; zone and session confirmed in your quotation.",
+    },
+  },
 ];

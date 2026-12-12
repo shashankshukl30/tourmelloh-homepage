@@ -30,7 +30,7 @@ export function Photo({
       placeholder="blur"
       blurDataURL={photo.blur}
       className={className}
-      style={position ? { objectPosition: position } : undefined}
+      style={position ?? photo.position ? { objectPosition: position ?? photo.position } : undefined}
     />
   );
 }

@@ -26,6 +26,7 @@ export const journeysMenu: NavGroup[] = [
       { name: "Bodh Gaya, Rajgir & Nalanda", href: "/journeys?destination=bodh-gaya" },
       { name: "Kushinagar & Shravasti", href: "/journeys?destination=kushinagar" },
       { name: "Naimisharanya", href: "/journeys?destination=naimisharanya" },
+      { name: "Maihar & Bandhavgarh", href: "/journeys?destination=bandhavgarh" },
     ],
   },
   {

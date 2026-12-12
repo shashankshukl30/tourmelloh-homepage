@@ -244,6 +244,61 @@
   "license": "https://www.pexels.com/license/",
   "pexelsId": 19019326
  },
+ "bandhavgarh-hills": {
+  "src": "/images/library/bandhavgarh-hills.webp",
+  "width": 2600,
+  "height": 1372,
+  "alt": "The wooded cliffs and hills of Bandhavgarh above an open meadow",
+  "by": "JP Bennett",
+  "page": "https://commons.wikimedia.org/wiki/File:Hilly_terrain_of_Bandhavgarh_National_Park_Madhya_Pradesh_India.jpg",
+  "license": "https://creativecommons.org/licenses/by/2.0",
+  "licenseName": "CC BY 2.0",
+  "credit": true
+ },
+ "bandhavgarh-jeep-grassland": {
+  "src": "/images/library/bandhavgarh-jeep-grassland.webp",
+  "width": 2600,
+  "height": 1733,
+  "alt": "A safari jeep on a track through the grasslands of Bandhavgarh, with forested hills behind",
+  "by": "Swaroop Singha Roy",
+  "page": "https://commons.wikimedia.org/wiki/File:Grasslands_of_Bandhavgarh_National_Park.jpg",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseName": "CC BY-SA 4.0",
+  "credit": true
+ },
+ "bandhavgarh-kans-grass": {
+  "src": "/images/library/bandhavgarh-kans-grass.webp",
+  "width": 2600,
+  "height": 1733,
+  "alt": "Kans grass in flower on a meadow in Bandhavgarh, with hills beyond",
+  "by": "Tom Thai",
+  "page": "https://commons.wikimedia.org/wiki/File:1_Bandhavgarh_National_Park_Madhya_Pradesh_India.jpg",
+  "license": "https://creativecommons.org/licenses/by/2.0",
+  "licenseName": "CC BY 2.0",
+  "credit": true
+ },
+ "bandhavgarh-morning-light": {
+  "src": "/images/library/bandhavgarh-morning-light.webp",
+  "width": 2400,
+  "height": 1200,
+  "alt": "Early light through the trees in Bandhavgarh National Park",
+  "by": "Prithwiraj Dhang",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandhavgarh_National_Park_Morning_Light.jpg",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseName": "CC BY-SA 4.0",
+  "credit": true
+ },
+ "bandhavgarh-spotted-deer": {
+  "src": "/images/library/bandhavgarh-spotted-deer.webp",
+  "width": 2600,
+  "height": 1733,
+  "alt": "A spotted deer stag resting on the forest floor in Bandhavgarh",
+  "by": "Bernard Gagnon",
+  "page": "https://commons.wikimedia.org/wiki/File:Spotted_deer_in_Bandhavgarh_National_Park_04.jpg",
+  "license": "https://creativecommons.org/licenses/by/4.0",
+  "licenseName": "CC BY 4.0",
+  "credit": true
+ },
  "bandhavgarh-tiger": {
   "src": "/images/library/bandhavgarh-tiger.webp",
   "width": 2600,
@@ -253,6 +308,29 @@
   "page": "https://www.pexels.com/photo/majestic-bengal-tiger-crossing-dirt-path-in-forest-30889521/",
   "license": "https://www.pexels.com/license/",
   "pexelsId": 30889521
+ },
+ "bandhavgarh-tiger-track": {
+  "src": "/images/library/bandhavgarh-tiger-track.webp",
+  "width": 2600,
+  "height": 1739,
+  "alt": "A tiger crossing a dusty forest track in Bandhavgarh National Park",
+  "by": "Tisha Mukherjee",
+  "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Bandhavgarh_National_Park_May_2026_by_Tisha_Mukherjee_59.jpg",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseName": "CC BY-SA 4.0",
+  "credit": true
+ },
+ "bandhavgarh-tiger-walk": {
+  "src": "/images/library/bandhavgarh-tiger-walk.webp",
+  "width": 2600,
+  "height": 1733,
+  "alt": "A Bengal tiger walking over fallen leaves in Bandhavgarh National Park",
+  "by": "Bernard Gagnon",
+  "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Bandhavgarh_National_Park_01.jpg",
+  "license": "https://creativecommons.org/licenses/by/4.0",
+  "licenseName": "CC BY 4.0",
+  "credit": true,
+  "position": "30% 55%"
  },
  "boat-cruise": {
   "src": "/images/library/boat-cruise.webp",
@@ -1188,6 +1266,28 @@
   "license": "https://www.pexels.com/license/",
   "pexelsId": 37271213
  },
+ "maihar-ropeway": {
+  "src": "/images/library/maihar-ropeway.webp",
+  "width": 2600,
+  "height": 1950,
+  "alt": "A ropeway cabin and tower on the hill at Maihar, above the plains",
+  "by": "Sumansaurav7102",
+  "page": "https://commons.wikimedia.org/wiki/File:Ropeway_Post_at_Maihar,_Madhya_Pradesh.jpg",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseName": "CC BY-SA 4.0",
+  "credit": true
+ },
+ "maihar-sharda-temple": {
+  "src": "/images/library/maihar-sharda-temple.webp",
+  "width": 2080,
+  "height": 2600,
+  "alt": "The Maa Sharda Devi temple at the top of Trikuta hill, Maihar, lit for the evening",
+  "by": "RishiAgrahari95",
+  "page": "https://commons.wikimedia.org/wiki/File:Maa_Sharda_Temple,_Maihar.jpg",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "licenseName": "CC0",
+  "credit": false
+ },
  "manali-valley": {
   "src": "/images/library/manali-valley.webp",
   "width": 2600,
@@ -1733,6 +1833,16 @@
   "license": "https://www.pexels.com/license/",
   "pexelsId": 39594616
  },
+ "varanasi-aarti-night-wide": {
+  "src": "/images/library/varanasi-aarti-night-wide-39004187.webp",
+  "width": 2600,
+  "height": 1733,
+  "alt": "Evening Ganga aarti on the ghats of Varanasi, with boats gathered on the river",
+  "by": "Dipanjan Banerjee",
+  "page": "https://www.pexels.com/photo/nighttime-ganga-aarti-ritual-on-the-ghats-of-varanasi-39004187/",
+  "license": "https://www.pexels.com/license/",
+  "pexelsId": 39004187
+ },
  "varanasi-aerial-ghats": {
   "src": "/images/library/varanasi-aerial-ghats.webp",
   "width": 2600,
@@ -1804,6 +1914,16 @@
   "license": "https://www.pexels.com/license/",
   "pexelsId": 38063112
  },
+ "varanasi-diyas-dusk": {
+  "src": "/images/library/varanasi-diyas-dusk-8112549.webp",
+  "width": 1734,
+  "height": 2600,
+  "alt": "Diyas floating on the Ganga at dusk, Varanasi",
+  "by": "Rachel Claire",
+  "page": "https://www.pexels.com/photo/photo-of-the-light-reflecting-in-water-at-dusk-8112549/",
+  "license": "https://www.pexels.com/license/",
+  "pexelsId": 8112549
+ },
  "varanasi-ganga-aarti": {
   "src": "/images/library/varanasi-ganga-aarti-36613136.webp",
   "width": 2600,
@@ -1823,6 +1943,36 @@
   "page": "https://www.pexels.com/photo/wooden-boats-moored-in-the-river-port-17869813/",
   "license": "https://www.pexels.com/license/",
   "pexelsId": 17869813
+ },
+ "varanasi-gull-feeding": {
+  "src": "/images/library/varanasi-gull-feeding-28587724.webp",
+  "width": 2600,
+  "height": 1950,
+  "alt": "A gull catching sev thrown from a boat on the Ganga, Varanasi",
+  "by": "Dev Choubey",
+  "page": "https://www.pexels.com/photo/dynamic-capture-of-seagulls-in-varanasi-waters-28587724/",
+  "license": "https://www.pexels.com/license/",
+  "pexelsId": 28587724
+ },
+ "varanasi-gulls-boat": {
+  "src": "/images/library/varanasi-gulls-boat-34322182.webp",
+  "width": 2600,
+  "height": 1733,
+  "alt": "A family feeding migratory gulls from a boat on the Ganga in winter, Varanasi",
+  "by": "Pavan Prasad",
+  "page": "https://www.pexels.com/photo/seagulls-flying-over-ganges-river-in-varanasi-34322182/",
+  "license": "https://www.pexels.com/license/",
+  "pexelsId": 34322182
+ },
+ "varanasi-gulls-mist": {
+  "src": "/images/library/varanasi-gulls-mist-35645381.webp",
+  "width": 2600,
+  "height": 1733,
+  "alt": "Migratory gulls around a boat on the misty Ganga at sunrise, Varanasi",
+  "by": "Pavan Prasad",
+  "page": "https://www.pexels.com/photo/serene-boat-ride-amidst-seagulls-on-misty-water-35645381/",
+  "license": "https://www.pexels.com/license/",
+  "pexelsId": 35645381
  },
  "varanasi-music": {
   "src": "/images/library/varanasi-music-19043266.webp",
@@ -1913,6 +2063,26 @@
   "page": "https://www.pexels.com/photo/beautiful-view-through-the-gyanvapi-mosque-archway-37349119/",
   "license": "https://www.pexels.com/license/",
   "pexelsId": 37349119
+ },
+ "varanasi-winter-boat-ride": {
+  "src": "/images/library/varanasi-winter-boat-ride-35665681.webp",
+  "width": 2600,
+  "height": 1671,
+  "alt": "Visitors on a morning boat ride on the misty Ganga in winter, Varanasi",
+  "by": "Pavan Prasad",
+  "page": "https://www.pexels.com/photo/tourists-enjoying-boat-ride-on-misty-river-35665681/",
+  "license": "https://www.pexels.com/license/",
+  "pexelsId": 35665681
+ },
+ "varanasi-winter-fog": {
+  "src": "/images/library/varanasi-winter-fog-35665682.webp",
+  "width": 2600,
+  "height": 1595,
+  "alt": "A rowboat on the foggy Ganga on a winter morning, Varanasi",
+  "by": "Pavan Prasad",
+  "page": "https://www.pexels.com/photo/rowboat-on-foggy-ganges-river-in-varanasi-35665682/",
+  "license": "https://www.pexels.com/license/",
+  "pexelsId": 35665682
  },
  "varanasi-yoga-ghat": {
   "src": "/images/library/varanasi-yoga-ghat.webp",
@@ -2056,75 +2226,5 @@
   "page": "https://www.pexels.com/photo/woman-doing-yoga-near-sea-during-sunset-13044308/",
   "license": "https://www.pexels.com/license/",
   "pexelsId": 13044308
- },
- "varanasi-gulls-boat": {
-  "src": "/images/library/varanasi-gulls-boat-34322182.webp",
-  "width": 2600,
-  "height": 1733,
-  "alt": "A family feeding migratory gulls from a boat on the Ganga in winter, Varanasi",
-  "by": "Pavan Prasad",
-  "page": "https://www.pexels.com/photo/seagulls-flying-over-ganges-river-in-varanasi-34322182/",
-  "license": "https://www.pexels.com/license/",
-  "pexelsId": 34322182
- },
- "varanasi-gulls-mist": {
-  "src": "/images/library/varanasi-gulls-mist-35645381.webp",
-  "width": 2600,
-  "height": 1733,
-  "alt": "Migratory gulls around a boat on the misty Ganga at sunrise, Varanasi",
-  "by": "Pavan Prasad",
-  "page": "https://www.pexels.com/photo/serene-boat-ride-amidst-seagulls-on-misty-water-35645381/",
-  "license": "https://www.pexels.com/license/",
-  "pexelsId": 35645381
- },
- "varanasi-gull-feeding": {
-  "src": "/images/library/varanasi-gull-feeding-28587724.webp",
-  "width": 2600,
-  "height": 1950,
-  "alt": "A gull catching sev thrown from a boat on the Ganga, Varanasi",
-  "by": "Dev Choubey",
-  "page": "https://www.pexels.com/photo/dynamic-capture-of-seagulls-in-varanasi-waters-28587724/",
-  "license": "https://www.pexels.com/license/",
-  "pexelsId": 28587724
- },
- "varanasi-winter-fog": {
-  "src": "/images/library/varanasi-winter-fog-35665682.webp",
-  "width": 2600,
-  "height": 1595,
-  "alt": "A rowboat on the foggy Ganga on a winter morning, Varanasi",
-  "by": "Pavan Prasad",
-  "page": "https://www.pexels.com/photo/rowboat-on-foggy-ganges-river-in-varanasi-35665682/",
-  "license": "https://www.pexels.com/license/",
-  "pexelsId": 35665682
- },
- "varanasi-winter-boat-ride": {
-  "src": "/images/library/varanasi-winter-boat-ride-35665681.webp",
-  "width": 2600,
-  "height": 1671,
-  "alt": "Visitors on a morning boat ride on the misty Ganga in winter, Varanasi",
-  "by": "Pavan Prasad",
-  "page": "https://www.pexels.com/photo/tourists-enjoying-boat-ride-on-misty-river-35665681/",
-  "license": "https://www.pexels.com/license/",
-  "pexelsId": 35665681
- },
- "varanasi-aarti-night-wide": {
-  "src": "/images/library/varanasi-aarti-night-wide-39004187.webp",
-  "width": 2600,
-  "height": 1733,
-  "alt": "Evening Ganga aarti on the ghats of Varanasi, with boats gathered on the river",
-  "by": "Dipanjan Banerjee",
-  "page": "https://www.pexels.com/photo/nighttime-ganga-aarti-ritual-on-the-ghats-of-varanasi-39004187/",
-  "license": "https://www.pexels.com/license/",
-  "pexelsId": 39004187
- },
- "varanasi-diyas-dusk": {
-  "src": "/images/library/varanasi-diyas-dusk-8112549.webp",
-  "width": 1734,
-  "height": 2600,
-  "alt": "Diyas floating on the Ganga at dusk, Varanasi",
-  "by": "Rachel Claire",
-  "page": "https://www.pexels.com/photo/photo-of-the-light-reflecting-in-water-at-dusk-8112549/",
-  "license": "https://www.pexels.com/license/",
-  "pexelsId": 8112549
  }
 }

@@ -14,8 +14,8 @@ const LENGTHS = [
   { key: "medium", label: "4 to 5 nights", test: (n: number) => n >= 4 && n <= 5 },
   { key: "long", label: "6 nights or more", test: (n: number) => n >= 6 },
 ];
-const TYPES: Record<string, string> = { "": "Every kind", "hindu-pilgrimage": "Hindu pilgrimage", buddhist: "Buddhist journeys", culture: "Culture & food", heritage: "Heritage", "ancestral-rites": "Ancestral rites" };
-const PLACES: Record<string, string> = { "": "Anywhere", varanasi: "Varanasi", sarnath: "Sarnath", prayagraj: "Prayagraj", ayodhya: "Ayodhya", "bodh-gaya": "Bodh Gaya", chitrakoot: "Chitrakoot", gaya: "Gaya", rajgir: "Rajgir & Nalanda", kushinagar: "Kushinagar", shravasti: "Shravasti", naimisharanya: "Naimisharanya" };
+const TYPES: Record<string, string> = { "": "Every kind", "hindu-pilgrimage": "Hindu pilgrimage", buddhist: "Buddhist journeys", culture: "Culture & food", heritage: "Heritage", "ancestral-rites": "Ancestral rites", wildlife: "Heritage & wildlife" };
+const PLACES: Record<string, string> = { "": "Anywhere", varanasi: "Varanasi", sarnath: "Sarnath", prayagraj: "Prayagraj", ayodhya: "Ayodhya", "bodh-gaya": "Bodh Gaya", chitrakoot: "Chitrakoot", gaya: "Gaya", rajgir: "Rajgir & Nalanda", kushinagar: "Kushinagar", shravasti: "Shravasti", naimisharanya: "Naimisharanya", maihar: "Maihar", bandhavgarh: "Bandhavgarh" };
 
 /** Filters live in the URL so menu links land pre-filtered and the back button keeps them (brief v5, section 19). */
 export function JourneyCatalogue({ journeys, tier }: { journeys: CatalogueJourney[]; tier?: Tier }) {
@@ -39,7 +39,8 @@ export function JourneyCatalogue({ journeys, tier }: { journeys: CatalogueJourne
 
   const shown = useMemo(() => journeys.filter((j) => {
     const len = LENGTHS.find((l) => l.key === length);
-    if (len?.test && !len.test(j.nights)) return false;
+    // A package whose tiers differ in length matches any length one of its tiers has.
+    if (len?.test && !Array.from({ length: (j.nightsMax ?? j.nights) - j.nights + 1 }, (_, k) => j.nights + k).some(len.test)) return false;
     if (type && !j.types.includes(type)) return false;
     if (place && !j.destinations.includes(place)) return false;
     return true;

@@ -2,6 +2,7 @@ import type { Experience, Journey, Service, Status, Tier, ItemId } from "./types
 import { journeys as journeysA } from "./journeys/p01-p06";
 import { journeys as journeysB } from "./journeys/p07-p13";
 import { journeys as journeysC } from "./journeys/p14-p20";
+import { journeys as journeysD } from "./journeys/p21";
 import { services as allServices } from "./services";
 import { experiences as allExperiences } from "./experiences";
 import { collections } from "./collections";
@@ -21,7 +22,7 @@ const live = <T extends { status: Status }>(list: T[]) => list.filter((item) => 
 
 /** Every record, drafts included (for validation and the team). */
 export const catalogue = {
-  journeys: [...journeysA, ...journeysB, ...journeysC],
+  journeys: [...journeysA, ...journeysB, ...journeysC, ...journeysD],
   services: allServices,
   experiences: allExperiences,
   guides: allGuides,

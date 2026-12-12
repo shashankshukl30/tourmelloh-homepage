@@ -12,7 +12,7 @@ const TESTS: [Kind, RegExp][] = [
   ["stay", /hotel|star|stay|propert|resort|lodge|guest ?house|ashram|monaster|accommodation|palace/i],
   ["car", /sedan|suv|innova|\bcar\b|vehicle|tempo|fortuner|mercedes|crysta|chauffeur|transfers?\b/i],
   ["boat", /boat|bajra|cruise/i],
-  ["experience", /food|trail|tasting|\bwalk|music|sitar|yoga|\bspa\b|cultural|sightseeing|high tea|dining|\bmeals?\b/i],
+  ["experience", /safari|food|trail|tasting|\bwalk|music|sitar|yoga|\bspa\b|cultural|sightseeing|high tea|dining|\bmeals?\b/i],
   ["tickets", /ticket|entrance|ropeway|monument pass|\bentry\b/i],
   ["ritual", /darshan|vip|temple|puja|priest|pujari|ritual|rudrabhishek|pind|purohit|officiant|parikrama|meditation|aarti|priority|mandir|snan/i],
   ["people", /guide|scholar|historian|host|concierge|butler|escort|monk|coordinator|assist|manager/i],

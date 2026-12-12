@@ -46,19 +46,52 @@ export function TierLadder({ journey, highlights, tier, onTier, openCompare = fa
   const kinds = TIERS.map((t) => byKind(highlights[t]));
 
   // Swiping the deck moves the selector; tapping the selector moves the deck.
+  const report = useRef(onTier);
+  const fromDeck = useRef(false);
+  useEffect(() => { report.current = onTier; }, [onTier]);
   useEffect(() => {
     const el = deck.current;
     if (!el) return;
     const cards = Array.from(el.children) as HTMLElement[];
+    // Only a swipe by the guest moves the tier. The starting position, a resize or a re-snap after layout
+    // changes must not override a ?tier= link or the day-plan tabs.
+    let touched = false;
+    let timer: number | undefined;
+    const mark = () => { touched = true; window.clearTimeout(timer); timer = window.setTimeout(() => { touched = false; }, 1200); };
+    const onScroll = () => { if (touched) mark(); };
+    const starts = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
+    starts.forEach((ev) => el.addEventListener(ev, mark, { passive: true }));
+    el.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver((entries) => {
+      if (!touched) return;
       const seen = entries.filter((e) => e.isIntersecting && e.intersectionRatio > 0.6).map((e) => e.target.getAttribute("data-tier") as Tier);
-      if (seen.length && el.scrollWidth > el.clientWidth + 4) onTier(seen[0]);
+      if (seen.length && el.scrollWidth > el.clientWidth + 4) { fromDeck.current = true; report.current(seen[0]); }
     }, { root: el, threshold: [0.6] });
     cards.forEach((c) => io.observe(c));
-    return () => io.disconnect();
-  }, [onTier]);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+      starts.forEach((ev) => el.removeEventListener(ev, mark));
+      el.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // A tier chosen anywhere else (a ?tier= link, the tabs, the day-plan tabs) brings its card into view.
+  // A resize or rotation can re-snap the deck to its first card, so it is brought back to the tier too.
+  useEffect(() => {
+    const show = () => {
+      const el = deck.current;
+      const card = el?.querySelector<HTMLElement>(`[data-tier="${tier}"]`);
+      if (el && card && el.scrollWidth > el.clientWidth + 4) el.scrollTo({ left: card.offsetLeft - el.offsetLeft - 2, behavior: "instant" });
+    };
+    if (fromDeck.current) fromDeck.current = false;
+    else show();
+    window.addEventListener("resize", show);
+    return () => window.removeEventListener("resize", show);
+  }, [tier]);
 
   function select(t: Tier) {
+    fromDeck.current = true;
     onTier(t);
     const el = deck.current;
     const card = el?.querySelector<HTMLElement>(`[data-tier="${t}"]`);

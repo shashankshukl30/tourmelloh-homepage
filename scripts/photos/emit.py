@@ -35,6 +35,8 @@ lines = [
     "  credit: boolean;",
     "  licenseName: string;",
     "  license: string;",
+    "  /** Focal point for cropped frames (CSS object-position), when the subject is off centre. */",
+    "  position?: string;",
     "};",
     "",
     "export const media: Record<MediaKey, Photo> = {",
@@ -47,6 +49,8 @@ for key in plan:
         "by": r["by"], "page": r["page"], "credit": bool(r.get("credit")),
         "licenseName": r.get("licenseName", "Pexels License"), "license": r["license"],
     }
+    if r.get("position"):
+        item["position"] = r["position"]
     lines.append(f"  {json.dumps(key)}: {json.dumps(item, ensure_ascii=False)},")
 lines += ["};", "", "export const photo = (key: MediaKey) => media[key];", ""]
 open(os.path.join(ROOT, "content", "catalog", "media.ts"), "w", encoding="utf-8").write("\n".join(lines))
